@@ -12,7 +12,6 @@ const SERVER = {
   ip: "mienreignofficial.exaroton.me",
   videos: [
     // Paste a YouTube link or video ID between the quotes. Copy this row for more videos.
-    { title: "Registration Tutorial", file: "registration.mp4" },
     { title: "Danger Zone Trailer", youtube: "https://youtu.be/wTPHpFeTztU?si=QfFNIlr7kJz4ack-" },
   ],
   recommended: [
@@ -100,6 +99,7 @@ nav{gap:clamp(14px,2.1vw,36px)}
 #videoList article{width:100%;margin:12px auto;padding:20px;align-self:start;min-width:0}
 #videoList .video{margin:16px 0 0;display:block;position:relative}
 #videoList video,#videoList iframe{width:100%;height:100%;display:block;background:black}
+#videoList article:only-child{grid-column:1/-1;max-width:760px}
 #videoList article>a{display:inline-block;margin-top:12px;font-size:14px;color:var(--fire)}
 #videoList .video>a{display:grid;place-content:center;height:100%;color:white;text-decoration:none;background:#0006;font-weight:bold}
 #videoList .video>a:before{content:'▶';font-size:30px;color:var(--fire)}
