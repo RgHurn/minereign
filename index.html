@@ -106,17 +106,25 @@ nav{gap:clamp(14px,2.1vw,36px)}
 .past{margin:-16px 0 42px}.past summary{cursor:pointer;color:var(--fire)}
 #joinServer{min-width:170px}
 .hero .row .btn{white-space:nowrap;padding-inline:16px}
-#serverInfo{width:min(540px,94%);max-height:92dvh;border-top:3px solid var(--fire);padding:clamp(16px,5vw,28px)}
-#serverInfo h3{margin:4px 0 0;font-size:32px}
-#serverInfo section{margin-top:20px;border-top:1px solid #ffffff20;padding-top:14px}
-#serverInfo h4{font:700 22px Condensed,sans-serif;margin:0 0 10px;color:var(--fire)}
-#serverInfo small{color:#ccc}
-.joinField{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px;align-items:center;margin-top:8px}
-.joinField label{display:block;color:#ccc;font-size:14px}
-.joinField input{width:100%;min-width:0;background:#101012;border:1px solid #ffffff20;color:#fff4e7;padding:0 9px;border-radius:5px;height:42px;font:600 15px monospace}
-.joinField button{height:42px;background:var(--fire);color:#17120e;font-weight:bold;border-radius:5px;font-size:14px}
-#serverInfo form{margin:22px 0 0;display:flex;justify-content:flex-end}
-@media(max-width:500px){.joinField{grid-template-columns:1fr;gap:4px}.joinField input{font-size:clamp(11px,3.55vw,15px)}.joinField button{height:36px}}
+#serverInfo{width:min(490px,94%);max-height:92dvh;background:linear-gradient(125deg,#2c211d 0%,#19191c 32%);border:1px solid #ffffff24;border-radius:16px;padding:clamp(15px,5vw,28px);box-shadow:0 24px 90px #000b}
+#serverInfo .label{font-size:14px;letter-spacing:2px}
+#serverInfo h3{margin:5px 0 0;font-size:30px}
+#serverInfo .dismiss{position:absolute;top:14px;right:14px;width:40px;height:40px;display:grid;place-items:center;background:#ffffff09;color:#c6c3bf;border-radius:50%}
+#serverInfo .dismiss:hover{background:#ffffff18;color:white}
+#serverInfo h4{display:flex;align-items:center;gap:9px;font:700 19px Condensed,sans-serif;letter-spacing:.6px;text-transform:uppercase;margin:22px 0 9px}
+#serverInfo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#serverInfo h4 svg{color:var(--fire)}
+#serverInfo small{color:#c9c4bf;font:400 13px Arial,sans-serif;letter-spacing:0;text-transform:none;vertical-align:middle;margin-left:6px}
+.joinField{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;background:#101012;border:1px solid #ffffff1c;border-radius:9px;padding:11px 12px 11px 15px;gap:8px;margin-top:7px;transition:background .16s,border-color .16s}
+.joinField:hover,.joinField:focus-visible{background:#261e19;border-color:#ff802d99;filter:none;outline:none}
+.joinField strong{display:block;color:#b8b5b4;font:600 11px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
+.joinField code{display:block;font:500 15px/1.35 monospace;color:#fff7ed;overflow-wrap:anywhere;user-select:text}
+.joinField .copyMark{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:8px;color:#ff984f;background:#ff802d17}
+.joinField .tick,.joinField.done .sheets{display:none}
+.joinField.done .tick{display:block}
+.joinField.done .copyMark{color:#98e6b6;background:#71e29e1c}
+#joinStatus{text-align:center;font-size:13px;color:#bbb5b0;margin:16px 0 0}
+@media(max-width:460px){.joinField{padding:10px 8px;gap:5px}.joinField code{font-size:clamp(11px,3.2vw,14px)}.joinField .copyMark{width:30px;height:32px}#serverInfo h3{font-size:25px}}
 @media(max-width:700px){.hero .row .btn{padding-inline:6px;min-width:0}.hero .row a[href="#updates"]{flex-basis:100%;height:38px}}
 @media(max-width:380px){header .brand{font-size:19px;gap:4px}header .btn.discord{padding-inline:6px;font-size:12px}}
 </style></head>
@@ -140,16 +148,15 @@ nav{gap:clamp(14px,2.1vw,36px)}
 <dialog><h3></h3><p></p><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="serverInfo" aria-labelledby="serverTitle">
   <div class="label">MineReign</div>
-  <h3 id="serverTitle">Server Info</h3>
-  <small>Version <span id="serverVersion"></span></small>
-  <section aria-labelledby="pcTitle"><h4 id="pcTitle">PC</h4>
-    <div class="joinField"><label>Server address<input readonly id="pcAddress"></label><button type="button" aria-live="polite" id="pcAddressCopy" autofocus>Copy</button></div>
+  <form method="dialog"><button class="dismiss" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h3 id="serverTitle" tabindex="-1" autofocus>Join Server <small>Version <span id="serverVersion"></span></small></h3>
+  <section aria-labelledby="pcTitle"><h4 id="pcTitle"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>PC</h4>
+    <button type="button" class="joinField" id="pcAddressCopy" title="Copy Server address"><span><strong>Server address</strong><code id="pcAddress"></code></span><span class="copyMark"><svg aria-hidden="true" viewBox="0 0 24 24"><g class="sheets"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></g><path class="tick" d="M4 12l5 5L20 6"/></svg></span></button>
   </section>
-  <section aria-labelledby="mobileTitle"><h4 id="mobileTitle">Mobile / Console</h4>
-    <div class="joinField"><label>IP<input readonly id="mobileAddress"></label><button type="button" aria-live="polite" id="mobileAddressCopy">Copy</button></div>
-    <div class="joinField"><label>Port<input readonly id="serverPort"></label><button type="button" aria-live="polite" id="serverPortCopy">Copy</button></div>
+  <section aria-labelledby="mobileTitle"><h4 id="mobileTitle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 5l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-5 5-5Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>Mobile / Console</h4>
+    <button type="button" class="joinField" id="mobileAddressCopy" title="Copy IP"><span><strong>IP</strong><code id="mobileAddress"></code></span><span class="copyMark"><svg aria-hidden="true" viewBox="0 0 24 24"><g class="sheets"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></g><path class="tick" d="M4 12l5 5L20 6"/></svg></span></button><button type="button" class="joinField" id="serverPortCopy" title="Copy Port"><span><strong>Port</strong><code id="serverPort"></code></span><span class="copyMark"><svg aria-hidden="true" viewBox="0 0 24 24"><g class="sheets"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></g><path class="tick" d="M4 12l5 5L20 6"/></svg></span></button>
   </section>
-  <form method="dialog"><button class="btn" type="submit">Close</button></form>
+  <p role="status" id="joinStatus">Select a row to copy</p>
 </dialog>
 <script>
 const $=q=>document.querySelector(q),put=(q,v)=>$(q).textContent=v;
@@ -186,23 +193,31 @@ function show(title,description){put('dialog h3',title);put('dialog p',descripti
 const panel=$('#serverInfo');
 put('#serverVersion',SERVER.version);
 $('#joinServer').onclick=()=>panel.showModal();
+let feedbackTimer;
+function resetCopy(){
+  clearTimeout(feedbackTimer);
+  panel.querySelectorAll('.done').forEach(el=>el.classList.remove('done'));
+  put('#joinStatus','Select a row to copy');
+}
+panel.onclose=resetCopy;
 function bindCopy(id,value){
   const field=$('#'+id),button=$('#'+id+'Copy');
-  field.value=String(value);
-  field.onclick=()=>field.select();
-  let timer;
+  field.textContent=String(value);
   button.onclick=async()=>{
-    clearTimeout(timer);
+    resetCopy();
     let copied=false;
-    try{await navigator.clipboard.writeText(field.value);copied=true}
+    try{await navigator.clipboard.writeText(field.textContent);copied=true}
     catch{
       if(!panel.open)return;
-      field.focus();field.select();
+      const selection=window.getSelection();
+      selection.selectAllChildren(field);
       try{copied=document.execCommand('copy')}catch{}
+      if(copied)selection.removeAllRanges();
     }
-    if(copied)button.focus({preventScroll:true});
-    button.textContent=copied?'Copied!':'Selected';
-    timer=setTimeout(()=>button.textContent='Copy',2000);
+    if(!panel.open)return;
+    if(copied)button.classList.add('done');
+    put('#joinStatus',copied?button.querySelector('strong').textContent+' copied!':'Text selected. Copy manually.');
+    feedbackTimer=setTimeout(resetCopy,2200);
   };
 }
 bindCopy('pcAddress',SERVER.ip+':'+SERVER.port);
