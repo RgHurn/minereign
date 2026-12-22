@@ -9,7 +9,7 @@
 <script>
 // EDIT SERVER DETAILS HERE. Save and reload to see changes.
 const SERVER = {
-  ip: "mienreignofficial.exaroton.me",
+  ip: "play.minereign-official.com",
   videos: [
     // Paste a YouTube link or video ID between the quotes. Copy this row for more videos.
     { title: "Danger Zone Trailer", youtube: "https://youtu.be/wTPHpFeTztU?si=QfFNIlr7kJz4ack-" },
@@ -20,7 +20,6 @@ const SERVER = {
   ],
   version: "1.21",
   port: 43714,
-  platforms: "PC, Console, Mobile",
   discord: "https://discord.gg/6a9wHvfYKM",
   description: "Forge alliances, raid rival clans, and face custom bosses in a world full of betrayal. Go solo or fight alongside your clan.",
   // Dates use YYYY-MM-DD. Both the first and last day count.
@@ -107,17 +106,17 @@ nav{gap:clamp(14px,2.1vw,36px)}
 .past{margin:-16px 0 42px}.past summary{cursor:pointer;color:var(--fire)}
 #joinServer{min-width:170px}
 .hero .row .btn{white-space:nowrap;padding-inline:16px}
-#serverInfo{width:min(490px,94%);border-top:3px solid var(--fire);padding:clamp(16px,5vw,30px)}
-#serverInfo h3{margin-top:5px;font-size:34px}
-#serverInfo dl{margin:18px 0 24px}
-#serverInfo dl div{display:grid;grid-template-columns:85px 1fr;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ffffff20}
-#serverInfo dt{color:#c4bcb6;font-size:15px}
-#serverInfo dd{min-width:0;margin:0;font-weight:bold}
-#address{font:600 15px monospace;color:#ffac6f;background:transparent;border:none;width:100%;min-width:0;padding:0}
-#serverInfo form{display:flex;gap:12px}
-#serverInfo .btn{padding:0 16px}
-#copyIP{flex:1}
-@media(max-width:510px){#serverInfo dl div{grid-template-columns:1fr;gap:2px;padding:8px 0}#address{font-size:clamp(11px,3.8vw,15px)}}
+#serverInfo{width:min(540px,94%);max-height:92dvh;border-top:3px solid var(--fire);padding:clamp(16px,5vw,28px)}
+#serverInfo h3{margin:4px 0 0;font-size:32px}
+#serverInfo section{margin-top:20px;border-top:1px solid #ffffff20;padding-top:14px}
+#serverInfo h4{font:700 22px Condensed,sans-serif;margin:0 0 10px;color:var(--fire)}
+#serverInfo small{color:#ccc}
+.joinField{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px;align-items:center;margin-top:8px}
+.joinField label{display:block;color:#ccc;font-size:14px}
+.joinField input{width:100%;min-width:0;background:#101012;border:1px solid #ffffff20;color:#fff4e7;padding:0 9px;border-radius:5px;height:42px;font:600 15px monospace}
+.joinField button{height:42px;background:var(--fire);color:#17120e;font-weight:bold;border-radius:5px;font-size:14px}
+#serverInfo form{margin:22px 0 0;display:flex;justify-content:flex-end}
+@media(max-width:500px){.joinField{grid-template-columns:1fr;gap:4px}.joinField input{font-size:clamp(11px,3.55vw,15px)}.joinField button{height:36px}}
 @media(max-width:700px){.hero .row .btn{padding-inline:6px;min-width:0}.hero .row a[href="#updates"]{flex-basis:100%;height:38px}}
 @media(max-width:380px){header .brand{font-size:19px;gap:4px}header .btn.discord{padding-inline:6px;font-size:12px}}
 </style></head>
@@ -142,16 +141,15 @@ nav{gap:clamp(14px,2.1vw,36px)}
 <dialog id="serverInfo" aria-labelledby="serverTitle">
   <div class="label">MineReign</div>
   <h3 id="serverTitle">Server Info</h3>
-  <dl>
-    <div><dt>Version</dt><dd id="serverVersion"></dd></div>
-    <div><dt><label for="address">IP</label></dt><dd><input id="address" readonly></dd></div>
-    <div><dt>Port</dt><dd id="serverPort"></dd></div>
-    <div><dt>Platform</dt><dd id="serverPlatforms"></dd></div>
-  </dl>
-  <form method="dialog">
-    <button class="btn primary" type="button" id="copyIP" aria-live="polite" autofocus>Copy IP</button>
-    <button class="btn" type="submit">Close</button>
-  </form>
+  <small>Version <span id="serverVersion"></span></small>
+  <section aria-labelledby="pcTitle"><h4 id="pcTitle">PC</h4>
+    <div class="joinField"><label>Server address<input readonly id="pcAddress"></label><button type="button" aria-live="polite" id="pcAddressCopy" autofocus>Copy</button></div>
+  </section>
+  <section aria-labelledby="mobileTitle"><h4 id="mobileTitle">Mobile / Console</h4>
+    <div class="joinField"><label>IP<input readonly id="mobileAddress"></label><button type="button" aria-live="polite" id="mobileAddressCopy">Copy</button></div>
+    <div class="joinField"><label>Port<input readonly id="serverPort"></label><button type="button" aria-live="polite" id="serverPortCopy">Copy</button></div>
+  </section>
+  <form method="dialog"><button class="btn" type="submit">Close</button></form>
 </dialog>
 <script>
 const $=q=>document.querySelector(q),put=(q,v)=>$(q).textContent=v;
@@ -185,34 +183,31 @@ for(const [list,patch] of [['#latestList',p],['#pastList',SERVER.previousPatch]]
   }
 }
 function show(title,description){put('dialog h3',title);put('dialog p',description);$('dialog').showModal()}
-const panel=$('#serverInfo'),address=$('#address'),copyButton=$('#copyIP');
-address.value=SERVER.ip;
-address.onclick=()=>address.select();
+const panel=$('#serverInfo');
 put('#serverVersion',SERVER.version);
-put('#serverPort',SERVER.port);
-put('#serverPlatforms',SERVER.platforms);
-let copyTimer;
-$('#joinServer').onclick=()=>{
-  clearTimeout(copyTimer);
-  copyButton.textContent='Copy IP';
-  panel.showModal();
-};
-copyButton.onclick=async()=>{
-  clearTimeout(copyTimer);
-  let copied=false;
-  try{
-    await navigator.clipboard.writeText(SERVER.ip);
-    copied=true;
-  }catch{
-    if(!panel.open)return;
-    address.focus();
-    address.select();
-    try{copied=document.execCommand('copy')}catch{}
-  }
-  if(copied)copyButton.focus({preventScroll:true});
-  copyButton.textContent=copied?'IP Copied!':'Copy manually';
-  copyTimer=setTimeout(()=>copyButton.textContent='Copy IP',2500);
-};
+$('#joinServer').onclick=()=>panel.showModal();
+function bindCopy(id,value){
+  const field=$('#'+id),button=$('#'+id+'Copy');
+  field.value=String(value);
+  field.onclick=()=>field.select();
+  let timer;
+  button.onclick=async()=>{
+    clearTimeout(timer);
+    let copied=false;
+    try{await navigator.clipboard.writeText(field.value);copied=true}
+    catch{
+      if(!panel.open)return;
+      field.focus();field.select();
+      try{copied=document.execCommand('copy')}catch{}
+    }
+    if(copied)button.focus({preventScroll:true});
+    button.textContent=copied?'Copied!':'Selected';
+    timer=setTimeout(()=>button.textContent='Copy',2000);
+  };
+}
+bindCopy('pcAddress',SERVER.ip+':'+SERVER.port);
+bindCopy('mobileAddress',SERVER.ip);
+bindCopy('serverPort',SERVER.port);
 $('#details').onclick=()=>show(e.name,range+' ('+e.timeZone+'). '+(eventStatus(new Date())==='Ended'?'This event has ended.':e.details));
 for(let a of document.querySelectorAll('.discord')){
 a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M5 4L9 3l1 2h4l1-2 4 1q4 5 4 13l-6 3-1.5-2 2-1.5q-5.5 2-11 0l2 1.5L7 20l-6-3Q1 9 5 4M6 12a2 2.4 0 1 0 4 0 2 2.4 0 1 0-4 0M14 12a2 2.4 0 1 0 4 0 2 2.4 0 1 0-4 0"/></svg>');
