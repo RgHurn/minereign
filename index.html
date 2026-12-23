@@ -44,8 +44,7 @@ const SERVER = {
     date: "December 22, 2026",
     changes: [
       "New Year Daily Login Rewards run from December 24 through December 31.",
-      "Challenge, Eclipse and Dungeons are available.",
-      "Danger Zone and Tournament are currently unavailable."
+      "Challenge, Eclipse and Dungeons are available."
     ]
   },
   // Name, availability, icon. Use "t" for available or "f" for unavailable.
@@ -220,7 +219,7 @@ function bindCopy(id,value){
     feedbackTimer=setTimeout(resetCopy,2200);
   };
 }
-bindCopy('pcAddress',SERVER.ip+':'+SERVER.port);
+bindCopy('pcAddress',SERVER.ip);
 bindCopy('mobileAddress',SERVER.ip);
 bindCopy('serverPort',SERVER.port);
 $('#details').onclick=()=>show(e.name,range+' ('+e.timeZone+'). '+(eventStatus(new Date())==='Ended'?'This event has ended.':e.details));
