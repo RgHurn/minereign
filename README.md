@@ -1,1 +1,1 @@
-# warcraft
+# MineReign
