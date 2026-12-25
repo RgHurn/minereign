@@ -44,12 +44,12 @@ const SERVER = {
     date: "December 22, 2026",
     changes: [
       "New Year Daily Login Rewards run from December 24 through December 31.",
-      "Challenge, Eclipse and Dungeons are available."
+      "Challenge, Coop Chalenges and Dungeons are available."
     ]
   },
   // Name, availability, icon. Use "t" for available or "f" for unavailable.
   addons: [
-    ["Emerald Tools", "f", "pick"],
+    ["Emerald Tools", "t", "pick"],
     ["Goditems", "t", "crown"],
     ["Custom Enchants", "t", "book"],
     ["Custom items", "t", "chest"],
@@ -62,10 +62,10 @@ const SERVER = {
     ["Tracking Compass", "t", "compass"]
   ],
   modes: [
-    ["Danger Zone", "f", "skull"],
+    ["Danger Zone", "t", "skull"],
     ["Challenge", "t", "sword"],
-    ["Eclipse", "t", "moon"],
-    ["Tournament", "f", "cup"],
+    ["Coop Chalenges", "t", "moon"],
+    ["Tournament", "t", "cup"],
     ["Dungeons", "t", "gate"]
   ]
 };
@@ -219,7 +219,7 @@ function bindCopy(id,value){
     feedbackTimer=setTimeout(resetCopy,2200);
   };
 }
-bindCopy('pcAddress',SERVER.ip);
+bindCopy('pcAddress',SERVER.ip+':'+SERVER.port);
 bindCopy('mobileAddress',SERVER.ip);
 bindCopy('serverPort',SERVER.port);
 $('#details').onclick=()=>show(e.name,range+' ('+e.timeZone+'). '+(eventStatus(new Date())==='Ended'?'This event has ended.':e.details));
