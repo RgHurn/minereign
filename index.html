@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MineReign | Minecraft Extreme PvP Server</title>
 <link rel="icon" href="favicon.ico?v=7" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -136,6 +136,29 @@ nav{gap:clamp(14px,2.1vw,36px)}
 @media(max-width:460px){.joinField{padding:10px 8px;gap:5px}.joinField code{font-size:clamp(11px,3.2vw,14px)}.joinField .copyMark{width:30px;height:32px}#serverInfo h3{font-size:25px}}
 @media(max-width:700px){.hero .row .btn{padding-inline:6px;min-width:0}.hero .row a[href="#updates"]{flex-basis:100%;height:38px}}
 @media(max-width:380px){header .brand{font-size:19px;gap:4px}header .btn.discord{padding-inline:6px;font-size:12px}}
+</style><style>
+footer .wrap{height:auto;min-height:82px;padding-block:16px;flex-wrap:wrap;gap:8px 18px;text-align:center}
+.legalLinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;color:#ded6cf;font-size:14px}
+.legalLinks button{min-height:42px}
+.legalLinks button:hover,.legal a{color:#ffa25f}
+.legalLinks i{width:3px;height:3px;border-radius:50%;background:var(--fire)}
+dialog.legal{width:min(650px,94%);padding:0;max-height:88dvh;overflow:auto;overscroll-behavior:contain;color:#f8f3eb;background:#19191c;overflow-wrap:anywhere}
+.legal .legalHead{position:sticky;top:0;z-index:1;background:#19191c;padding-bottom:8px}.legal form{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px clamp(14px,4vw,27px);background:#211e1d;border-bottom:1px solid #ffffff1a;box-shadow:inset 0 3px var(--fire)}
+.legal h2{min-width:0;margin:0;font:700 clamp(20px,5vw,29px)/1.2 Arial,sans-serif;letter-spacing:0;text-transform:none}
+.legal form button{width:42px;height:42px;flex:none;border-radius:50%;background:#ffffff0c;font:26px Arial}
+.legal section{padding:22px clamp(16px,4vw,28px) 28px;color:#dedbd8;font:16px/1.55 Arial,sans-serif}
+.legal h3{margin:22px 0 6px;font:bold 18px/1.35 Arial,sans-serif;text-transform:none;letter-spacing:0;color:white}
+.legal h3:first-child{margin-top:0}
+.legal p,.legal address{margin:6px 0 12px;font-style:normal}
+.legal a{text-decoration:underline;text-underline-offset:3px}
+.legal small{color:#bbb6b1}
+.legal .languages{display:flex;gap:4px;margin:16px clamp(12px,4vw,27px) 0;background:#101012;border-radius:9px;padding:4px}
+.legal .languages button{flex:1;min-height:40px;font:bold 14px Arial;color:#ddd;border-radius:6px}
+.legal .languages button[aria-pressed=true]{background:var(--fire);color:#171312}
+.legal .languages button:hover{background:#ffffff18}
+.legal .languages button[aria-pressed=true]:hover{background:#ff9858}
+.legal section[hidden]{display:none}
+body:has(dialog.legal[open]){overflow:hidden}
 </style></head>
 <body>
 <header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 40 44" fill="#ff812b"><path d="M1 4l10 6 9-7 9 7 10-6-4 14v15l-9 7V28l5-3v-6l-8 4v17l-3 3-3-3V23l-8-4v6l5 3v12l-9-7V18z"/><path fill="#161211" d="M15 12l5-4 5 4-5 5z"/></svg>MineReign</a><nav><a href="#home">Home</a><a href="#updates">Updates</a><a href="#features">Features</a><a href="#videos">Videos</a><a href="#recommended">Recommended Add-ons</a></nav><a class="btn discord">Discord</a></div></header>
@@ -153,7 +176,7 @@ nav{gap:clamp(14px,2.1vw,36px)}
 <main class="wrap guide" id="videos" hidden><div class="label">Guides &amp; trailers</div><h2>Videos</h2><div id="videoList"></div></main>
 <main class="wrap guide" id="recommended" hidden><div class="label">Server rules</div><h2>Recommended Add-ons</h2>
 <p><strong>ONLY</strong> the client-side add-ons listed below are allowed on this server.</p><ul id="allowed"></ul></main>
-<footer><div class="wrap"><span>© MineReign • Minecraft Extreme PvP Server</span><span id="version"></span></div></footer>
+<footer><div class="wrap"><span>© MineReign • Minecraft Extreme PvP Server</span><div class="legalLinks" lang="en"><button type="button" aria-controls="impressum" aria-haspopup="dialog">Legal Notice (Impressum)</button><i aria-hidden="true"></i><button type="button" aria-controls="datenschutz" aria-haspopup="dialog">Privacy Policy</button></div><span id="version"></span></div></footer>
 <dialog><h3></h3><p></p><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="serverInfo" aria-labelledby="serverTitle">
   <div class="label">MineReign</div>
@@ -166,9 +189,121 @@ nav{gap:clamp(14px,2.1vw,36px)}
     <button type="button" class="joinField" id="mobileAddressCopy" title="Copy IP"><span><strong>IP</strong><code id="mobileAddress"></code></span><span class="copyMark"><svg aria-hidden="true" viewBox="0 0 24 24"><g class="sheets"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></g><path class="tick" d="M4 12l5 5L20 6"/></svg></span></button><button type="button" class="joinField" id="serverPortCopy" title="Copy Port"><span><strong>Port</strong><code id="serverPort"></code></span><span class="copyMark"><svg aria-hidden="true" viewBox="0 0 24 24"><g class="sheets"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></g><path class="tick" d="M4 12l5 5L20 6"/></svg></span></button>
   </section>
   <p role="status" id="joinStatus">Select a row to copy</p>
+  <button type="button" id="serverPrivacy" aria-haspopup="dialog" aria-controls="datenschutz" style="display:block;margin:6px auto 0;color:#ffad70;text-decoration:underline;font-size:14px;padding:6px">Server privacy</button>
 </dialog>
+<dialog class="legal" lang="en" id="impressum" aria-labelledby="impressum-heading">
+<div class="legalHead"><form method="dialog"><h2 id="impressum-heading">Legal Notice (Impressum)</h2><button aria-label="Close" autofocus>×</button></form>
+<div class="languages" role="group" aria-label="Language"><button type="button" lang="en" aria-pressed="true">English</button><button type="button" lang="de" aria-pressed="false">Deutsch</button><button type="button" lang="hu" aria-pressed="false">Magyar</button></div></div><section lang="en" data-title="Legal Notice (Impressum)"><h3>Website operator under section 18(1) MStV</h3><address>Attila Béla Varga<br>Leopoldplatz 13<br>76437 Rastatt<br>Germany<br><a href="mailto:attilav04@gmail.com">attilav04@gmail.com</a></address>
+<h3>About MineReign</h3>
+<p>I run this information site and the MineReign Minecraft server as a private individual and cover all costs myself. Playing is free. I do not sell products or services or accept donations.</p>
+<p>MineReign is an independent community project. It is not an official Minecraft product and is neither approved by nor associated with Mojang or Microsoft.</p></section><section lang="de" data-title="Impressum" hidden><h3>Anbieter gemäß § 18 Abs. 1 MStV</h3><address>Attila Béla Varga<br>Leopoldplatz 13<br>76437 Rastatt<br>Deutschland<br><a href="mailto:attilav04@gmail.com">attilav04@gmail.com</a></address>
+<h3>Über MineReign</h3>
+<p>Ich betreibe diese Informationsseite und den Minecraft-Server MineReign als Privatperson und trage die Kosten selbst. Die Teilnahme ist kostenlos. Ich verkaufe keine Produkte oder Leistungen und nehme keine Spenden an.</p>
+<p>MineReign ist ein unabhängiges Community-Projekt. Es ist kein offizielles Minecraft-Angebot und wird weder von Mojang noch von Microsoft genehmigt oder unterstützt.</p></section><section lang="hu" data-title="Impresszum" hidden><h3>Üzemeltető az MStV 18. § (1) bekezdése szerint</h3><address>Attila Béla Varga<br>Leopoldplatz 13<br>76437 Rastatt<br>Németország<br><a href="mailto:attilav04@gmail.com">attilav04@gmail.com</a></address>
+<h3>A MineReignről</h3>
+<p>Az információs weboldalt és a MineReign Minecraft-szervert magánszemélyként üzemeltetem. Minden költséget én fedezek. A játék ingyenes. Nem értékesítek termékeket vagy szolgáltatásokat, és adományokat sem fogadok el.</p>
+<p>A MineReign független közösségi projekt. Nem hivatalos Minecraft-termék, a Mojang és a Microsoft nem hagyta jóvá és nem támogatja.</p></section></dialog>
+<dialog class="legal" lang="en" id="datenschutz" aria-labelledby="datenschutz-heading">
+<div class="legalHead"><form method="dialog"><h2 id="datenschutz-heading">Privacy Policy</h2><button aria-label="Close" autofocus>×</button></form>
+<div class="languages" role="group" aria-label="Language"><button type="button" lang="en" aria-pressed="true">English</button><button type="button" lang="de" aria-pressed="false">Deutsch</button><button type="button" lang="hu" aria-pressed="false">Magyar</button></div></div><section lang="en" data-title="Privacy Policy"><h3>Data controller</h3><address>Attila Béla Varga<br>Leopoldplatz 13<br>76437 Rastatt<br>Germany<br><a href="mailto:attilav04@gmail.com">attilav04@gmail.com</a></address>
+<p>This notice under Article 13 GDPR covers the MineReign website, the Minecraft server and email enquiries.</p>
+<h3>Visiting the website</h3>
+<p>GitHub Pages hosts the public website. When you visit, GitHub receives your IP address and technical request data such as the file requested, the time and information about your browser. Your IP address is necessary to deliver the page to you.</p>
+<p>My legitimate interest is to keep the website reliable and secure and prevent misuse (Article 6(1)(f) GDPR). I keep no visitor logs of my own and use no cookies of my own, analytics or advertising services on this site.</p>
+<p>GitHub logs IP addresses for security even if you are signed out. I keep no separate copy of these logs. GitHub determines retention for its own security purposes. Its published criteria include the purpose of collection, legal and contractual obligations, dispute resolution and enforcement of agreements. GitHub does not specify a fixed number of days for the IP logs of GitHub Pages visitors.</p>
+<p>GitHub may also process data in the United States. For transfers covered by the EU–US Data Privacy Framework to GitHub, Inc., a certified participant, GitHub relies on the adequacy decision under Article 45 GDPR. See the <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages documentation</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+<h3 class="gamePrivacy" tabindex="-1">Playing on MineReign</h3>
+<p>Aternos GmbH hosts the server through exaroton. Visiting this site or copying the server address does not connect you to the game. When you join, the server needs your connection data, including your IP address, player name and player ID (UUID). You cannot join without these data. Other players can see your name and any public chat messages.</p>
+<p>The server and its plugins process game data such as your inventory, position, statistics, playtime and in-game balance. Server logs may include IP addresses, connection times, chat and commands. The server team can access these data according to its permissions. I keep no separate player database outside the server system. My legitimate interests are to let you resume play, maintain fair play, troubleshoot problems and prevent abuse (Article 6(1)(f) GDPR).</p>
+<p><strong>Game saves.</strong> Progress is stored with the world or in plugin files and databases between sessions. It can remain until the relevant record, world or server is deleted or reset. Backups, if enabled, can retain earlier copies until deleted or replaced.</p>
+<p><strong>Logs and statistics.</strong> According to exaroton, the current Minecraft log is overwritten at each server start. For daily statistics, exaroton deletes individual pseudonymised join events after 24 hours. This period does not apply to saved progress or separate troubleshooting records. exaroton also records who is online and can record joins and departures for support. See the <a href="https://exaroton.com/privacy/">exaroton privacy policy</a> for processing by Aternos.</p>
+<h3>Discord and YouTube</h3>
+<p>This site only links to Discord and YouTube. When you open a link, the service receives connection data such as your IP address. If you are signed in, it may associate the visit with your account. Each provider determines how it processes data on its own site. See the privacy policies of <a href="https://discord.com/privacy">Discord</a> and <a href="https://policies.google.com/privacy?hl=en">Google for YouTube</a>.</p>
+<h3>Email enquiries</h3>
+<p>If you email me, I use Gmail (Google) to process your email address, your name if provided, your message and any attachments. My legitimate interest is to reply to your enquiry (Article 6(1)(f) GDPR). Providing this information is voluntary. I need a reply address to respond by email.</p>
+<p>The retention period depends on the time needed to answer your enquiry and deal with related follow-up questions. If a legal duty requires retention or a specific dispute arises, the applicable statutory period or the time needed to establish, exercise or defend legal claims determines how long the relevant messages are needed. Google may process data in the United States. Transfers to Google LLC covered by the EU–US Data Privacy Framework fall under the adequacy decision under Article 45 GDPR. Read more about <a href="https://policies.google.com/privacy/frameworks?hl=en">Google’s data transfers</a>.</p>
+<h3>Your rights under Articles 15–20 GDPR</h3>
+<p>Under the GDPR, you may request access, correction, erasure, restriction of processing and, where applicable, data portability. Contact me using the details above. I do not use automated decision-making or profiling.</p>
+<h3>Right to object under Article 21 GDPR</h3>
+<p><strong>You may object at any time to processing based on legitimate interests on grounds relating to your particular situation.</strong> I will stop processing unless I demonstrate compelling legitimate grounds that override your interests, rights and freedoms or need the data to establish, exercise or defend legal claims.</p>
+<h3>Complaints under Article 77 GDPR</h3><p>You may lodge a complaint with a supervisory authority, for example the <a href="https://www.baden-wuerttemberg.datenschutz.de/beschwerde/">Commissioner for Data Protection and Freedom of Information of Baden-Württemberg</a>.</p>
+<small>Last updated 2 January 2027</small></section><section lang="de" data-title="Datenschutz" hidden><h3>Verantwortlicher</h3><address>Attila Béla Varga<br>Leopoldplatz 13<br>76437 Rastatt<br>Deutschland<br><a href="mailto:attilav04@gmail.com">attilav04@gmail.com</a></address>
+<p>Diese Hinweise gemäß Art. 13 DSGVO gelten für die MineReign-Website, den Minecraft-Server und Anfragen per E-Mail.</p>
+<h3>Aufruf der Website</h3>
+<p>Die öffentliche Website wird über GitHub Pages bereitgestellt. Beim Aufruf erhält GitHub Ihre IP-Adresse und technische Anfragedaten wie die angeforderte Datei, den Zeitpunkt und Angaben zum Browser. Die IP-Adresse ist für die Auslieferung erforderlich. Ohne sie kann die Seite nicht angezeigt werden.</p>
+<p>Mein berechtigtes Interesse liegt darin, die Website zuverlässig und sicher bereitzustellen und Missbrauch zu verhindern (Art. 6 Abs. 1 Buchst. f DSGVO). Ich führe keine eigenen Besucherprotokolle und setze auf dieser Website keine eigenen Cookies, Analyse- oder Werbedienste ein.</p>
+<p>GitHub protokolliert IP-Adressen zu Sicherheitszwecken auch ohne Anmeldung. Ich speichere keine separate Kopie dieser Protokolle. Für eigene Sicherheitszwecke bestimmt GitHub die Speicherdauer. Als Kriterien nennt GitHub den Erhebungszweck, gesetzliche und vertragliche Pflichten, die Beilegung von Streitigkeiten und die Durchsetzung von Vereinbarungen. Für die IP-Protokolle der Besucher von GitHub Pages nennt GitHub keine feste Anzahl von Tagen.</p>
+<p>GitHub kann Daten auch in den USA verarbeiten. Für erfasste Übermittlungen an die zertifizierte GitHub, Inc. beruft sich GitHub auf das EU-US Data Privacy Framework (Angemessenheitsbeschluss nach Art. 45 DSGVO). Weitere Angaben finden Sie in der <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Dokumentation zu GitHub Pages</a> und der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+<h3 class="gamePrivacy" tabindex="-1">Spielen auf MineReign</h3>
+<p>Die Aternos GmbH hostet den Server über exaroton. Der Besuch der Website und das Kopieren der Serveradresse stellen noch keine Spielverbindung her. Für den Beitritt benötigt der Server Verbindungsdaten einschließlich Ihrer IP-Adresse, Ihren Spielernamen und Ihre Spieler-ID (UUID). Ohne diese Daten ist der Beitritt nicht möglich. Andere Spieler sehen Ihren Namen und Ihre öffentlichen Chatnachrichten.</p>
+<p>Der Server und seine Plugins verarbeiten Spielstände wie Inventar, Position, Statistiken, Spielzeit und Spielguthaben. Serverprotokolle können IP-Adressen, Verbindungszeiten, Chatnachrichten und Befehle enthalten. Das Serverteam hat entsprechend seinen Berechtigungen Zugriff. Außerhalb des Serversystems führe ich keine zusätzliche Spielerdatenbank. Meine berechtigten Interessen sind die Fortsetzung des Spiels, faire Spielbedingungen, Fehlerbehebung und Missbrauchsschutz (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+<p><strong>Spielstände.</strong> Fortschritte bleiben zwischen Spielsitzungen in der Welt oder in Dateien und Datenbanken der Plugins gespeichert. Sie können bis zur Löschung oder zum Zurücksetzen des jeweiligen Datensatzes, der Welt oder des Servers erhalten bleiben. Falls Sicherungen aktiviert sind, können ältere Kopien bis zur Löschung oder Ersetzung der Sicherung bestehen bleiben.</p>
+<p><strong>Protokolle und Statistik.</strong> Laut exaroton wird das aktuelle Minecraft-Protokoll bei jedem Serverstart überschrieben. Einzelne pseudonymisierte Beitrittsereignisse für die Tagesstatistik löscht exaroton nach 24 Stunden. Diese Frist gilt weder für Spielstände noch für gesonderte Aufzeichnungen zur Fehlerbehebung. exaroton erfasst auch, wer online ist, und kann für Supportzwecke Beitritte und Austritte protokollieren. Einzelheiten zur Verarbeitung durch Aternos finden Sie in der <a href="https://exaroton.com/privacy/">Datenschutzerklärung von exaroton</a>.</p>
+<h3>Discord und YouTube</h3>
+<p>Discord und YouTube sind ausschließlich verlinkt. Erst wenn Sie einen Link öffnen, erhält der jeweilige Dienst Verbindungsdaten wie Ihre IP-Adresse. Sind Sie dort angemeldet, kann der Anbieter den Besuch Ihrem Konto zuordnen. Über die weitere Verarbeitung auf den verlinkten Seiten entscheiden die Anbieter selbst. Details finden Sie bei <a href="https://discord.com/privacy">Discord</a> und <a href="https://policies.google.com/privacy?hl=de">Google für YouTube</a>.</p>
+<h3>Kontakt per E-Mail</h3>
+<p>Wenn Sie mir schreiben, verarbeite ich Ihre E-Mail-Adresse, gegebenenfalls Ihren Namen, Ihre Nachricht und Anhänge über Gmail (Google). Mein berechtigtes Interesse ist die Beantwortung Ihrer Anfrage (Art. 6 Abs. 1 Buchst. f DSGVO). Ihre Angaben sind freiwillig. Ohne eine Antwortadresse kann ich Ihnen nicht per E-Mail antworten.</p>
+<p>Die Speicherdauer richtet sich danach, wie lange die Bearbeitung Ihrer Anfrage und damit verbundener Rückfragen dauert. Bei gesetzlichen Aufbewahrungspflichten oder konkreten Streitigkeiten ist für die betroffenen Nachrichten die jeweilige gesetzliche Frist oder der Zeitraum maßgeblich, der zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich ist. Google kann Daten in den USA verarbeiten. Für vom EU-US Data Privacy Framework erfasste Übermittlungen an Google LLC gilt der Angemessenheitsbeschluss nach Art. 45 DSGVO. Weitere Informationen bietet <a href="https://policies.google.com/privacy/frameworks?hl=de">Google zu Datenübermittlungen</a>.</p>
+<h3>Ihre Rechte nach Art. 15–20 DSGVO</h3>
+<p>Sie können nach Maßgabe der DSGVO Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und, soweit anwendbar, Datenübertragbarkeit verlangen. Nutzen Sie dafür die oben genannte Kontaktadresse. Eine automatisierte Entscheidungsfindung oder Profilbildung durch mich findet nicht statt.</p>
+<h3>Widerspruchsrecht nach Art. 21 DSGVO</h3>
+<p><strong>Sie können einer Verarbeitung auf Grundlage berechtigter Interessen jederzeit aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben.</strong> Ich beende die Verarbeitung dann, sofern keine zwingenden schutzwürdigen Gründe überwiegen oder die Verarbeitung der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen dient.</p>
+<h3>Beschwerderecht nach Art. 77 DSGVO</h3><p>Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, etwa beim <a href="https://www.baden-wuerttemberg.datenschutz.de/beschwerde/">Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg</a>.</p>
+<small>Stand 2. Januar 2027</small></section><section lang="hu" data-title="Adatvédelem" hidden><h3>Adatkezelő</h3><address>Attila Béla Varga<br>Leopoldplatz 13<br>76437 Rastatt<br>Németország<br><a href="mailto:attilav04@gmail.com">attilav04@gmail.com</a></address>
+<p>Ez a GDPR 13. cikke szerinti tájékoztató a MineReign weboldalára, a Minecraft-szerverre és az e-mailes megkeresésekre vonatkozik.</p>
+<h3>A weboldal megnyitása</h3>
+<p>A nyilvános weboldal tárhelyét a GitHub Pages biztosítja. Az oldal megnyitásakor a GitHub megkapja az IP-címedet és a kérés technikai adatait, például a kért fájl nevét, a kérés időpontját és a böngésződ adatait. Az IP-cím szükséges ahhoz, hogy a weboldal eljusson hozzád.</p>
+<p>Jogos érdekem a weboldal megbízható és biztonságos működtetése, valamint a visszaélések megelőzése (GDPR 6. cikk (1) bekezdés f) pont). Nem vezetek saját látogatói naplót, és az oldalon nem használok saját sütiket, látogatottságmérő vagy hirdetési szolgáltatásokat.</p>
+<p>A GitHub biztonsági célból bejelentkezés nélkül is naplózza az IP-címeket. Ezekről a naplókról nem tárolok külön másolatot. A saját biztonsági céljait szolgáló adatok megőrzési idejét a GitHub határozza meg. Közzétett szempontjai az adatgyűjtés célja, a jogszabályi és szerződéses kötelezettségek, a viták rendezése és a megállapodások érvényesítése. A GitHub Pages látogatóinak IP-naplóira nem ad meg napokban meghatározott határidőt.</p>
+<p>A GitHub az Egyesült Államokban is kezelhet adatokat. Az EU–USA adatvédelmi keret hatálya alá tartozó adattovábbításoknál a tanúsítvánnyal rendelkező GitHub, Inc. a GDPR 45. cikke szerinti megfelelőségi határozatra támaszkodik. További részleteket a <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages dokumentációjában</a> és a <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub adatvédelmi tájékoztatójában</a> találsz.</p>
+<h3 class="gamePrivacy" tabindex="-1">Játék a MineReign szerverén</h3>
+<p>A szerver tárhelyét az Aternos GmbH biztosítja az exaroton szolgáltatáson keresztül. Az oldal megnyitása és a szervercím másolása még nem kapcsol össze a játékszerverrel. A csatlakozáshoz szükség van a kapcsolati adataidra, köztük az IP-címedre, valamint a játékosnevedre és a játékosazonosítódra (UUID). Ezek nélkül nem tudsz belépni. A többi játékos láthatja a nevedet és a nyilvános csevegésbe írt üzeneteidet.</p>
+<p>A szerver és a bővítményei kezelik például a felszerelésedet, a pozíciódat, a statisztikáidat, a játékidődet és a játékbeli egyenlegedet. A naplók IP-címeket, csatlakozási időpontokat, üzeneteket és parancsokat is tartalmazhatnak. A szerver kezelői a jogosultságaik szerint férhetnek hozzá ezekhez az adatokhoz. A szerver rendszerén kívül nem vezetek külön játékos-adatbázist. Jogos érdekem, hogy folytathasd a játékot, biztosítsam a tisztességes játékfeltételeket, elhárítsam a hibákat és megelőzzem a visszaéléseket (GDPR 6. cikk (1) bekezdés f) pont).</p>
+<p><strong>Játékállások.</strong> A játékállásod két belépés között a világ mentésében vagy a bővítmények fájljaiban és adatbázisaiban marad. Az adott adatrekord, világ vagy szerver törléséig vagy alaphelyzetbe állításáig megmaradhat. Ha van biztonsági mentés, a korábbi másolatok a mentés törléséig vagy felülírásáig fennmaradhatnak.</p>
+<p><strong>Naplók és statisztikák.</strong> Az exaroton szerint az aktuális Minecraft-naplót a szerver minden indításkor felülírja. A napi statisztikához használt, álnevesített egyedi belépési eseményeket az exaroton 24 óra után törli. Ez a határidő a játékállásokra és a hibakereséshez külön rögzített adatokra nem vonatkozik. Az exaroton azt is nyilvántartja, hogy ki van éppen online, és hibaelhárításhoz rögzítheti a be- és kilépéseket. Az Aternos adatkezeléséről az <a href="https://exaroton.com/privacy/">exaroton adatvédelmi tájékoztatójában</a> olvashatsz.</p>
+<h3>Discord és YouTube</h3>
+<p>Az oldalon csak külső linkek vezetnek a Discordra és a YouTube-ra. Az adott szolgáltató a link megnyitásakor kapja meg a kapcsolódási adatokat, például az IP-címedet. Ha be vagy jelentkezve, a látogatást a fiókodhoz kapcsolhatja. A saját oldalukon végzett további adatkezelésről a szolgáltatók döntenek. A részleteket a <a href="https://discord.com/privacy">Discord</a> és a YouTube-ot üzemeltető <a href="https://policies.google.com/privacy?hl=hu">Google</a> adatvédelmi tájékoztatójában olvashatod.</p>
+<h3>Kapcsolatfelvétel e-mailben</h3>
+<p>Ha írsz nekem, a Gmail (Google) szolgáltatásán keresztül kezelem az e-mail-címedet, az üzenetedet, a csatolmányokat és a nevedet, ha megadtad. Az adatkezelés jogalapja a megkeresések megválaszolásához fűződő jogos érdekem (GDPR 6. cikk (1) bekezdés f) pont). Az adatok megadása önkéntes. E-mail-cím nélkül nem tudok e-mailben válaszolni.</p>
+<p>A megőrzés ideje attól függ, mennyi idő szükséges a megkeresésed és a kapcsolódó további kérdések megválaszolásához. Ha jogszabály ír elő megőrzést vagy konkrét jogvita merül fel, az érintett üzeneteknél a jogszabályi határidő, illetve a jogi igények előterjesztéséhez, érvényesítéséhez vagy védelméhez szükséges idő az irányadó. A Google az Egyesült Államokban is kezelhet adatokat. A Google LLC részére történő, az EU–USA adatvédelmi keret hatálya alá tartozó adattovábbításokra a GDPR 45. cikke szerinti megfelelőségi határozat vonatkozik. <a href="https://policies.google.com/privacy/frameworks?hl=hu">További információ a Google adattovábbításairól</a>.</p>
+<h3>A GDPR 15–20. cikke szerinti jogaid</h3>
+<p>A GDPR feltételei szerint kérhetsz hozzáférést az adataidhoz, kérheted a helyesbítésüket, törlésüket vagy az adatkezelés korlátozását, és adott esetben élhetsz az adathordozhatóság jogával. Ehhez a fenti elérhetőségeken kereshetsz meg. Nem alkalmazok automatizált döntéshozatalt vagy profilalkotást.</p>
+<h3>Tiltakozási jog a GDPR 21. cikke alapján</h3>
+<p><strong>A saját helyzetedhez kapcsolódó okból bármikor tiltakozhatsz a jogos érdeken alapuló adatkezelés ellen.</strong> Ilyenkor megszüntetem az adatkezelést, kivéve, ha bizonyítom, hogy azt az érdekeiddel, jogaiddal és szabadságaiddal szemben elsőbbséget élvező kényszerítő erejű jogos ok indokolja, vagy jogi igények előterjesztéséhez, érvényesítéséhez vagy védelméhez szükséges.</p>
+<h3>Panasztételi jog a GDPR 77. cikke alapján</h3><p>Panaszt tehetsz az illetékes adatvédelmi hatóságnál, például <a href="https://www.baden-wuerttemberg.datenschutz.de/beschwerde/">Baden-Württemberg adatvédelmi és információszabadságért felelős biztosánál</a>.</p>
+<small>Utoljára frissítve 2027. január 2-án</small></section></dialog>
 <script>
 const $=q=>document.querySelector(q),put=(q,v)=>$(q).textContent=v;
+function setLegalLanguage(lang){
+  const [label,close]={en:['Language','Close'],de:['Sprache','Schließen'],hu:['Nyelv','Bezárás']}[lang];
+  for(const modal of document.querySelectorAll('dialog.legal')){
+    modal.lang=lang;
+    modal.querySelector('.languages').setAttribute('aria-label',label);
+    modal.querySelector('form button').setAttribute('aria-label',close);
+    for(const button of modal.querySelectorAll('.languages button'))button.setAttribute('aria-pressed',String(button.lang===lang));
+    for(const section of modal.querySelectorAll('section')){
+      section.hidden=section.lang!==lang;
+      if(!section.hidden)modal.querySelector('h2').textContent=section.dataset.title;
+    }
+    modal.scrollTop=0;
+    if(modal.open && modal.id==='datenschutz' && $('#serverInfo').open)scrollToServerPrivacy(modal,false);
+  }
+}
+for(const button of document.querySelectorAll('.legal .languages button'))button.onclick=()=>setLegalLanguage(button.lang);
+function scrollToServerPrivacy(modal,focus){
+  const heading=modal.querySelector('section:not([hidden]) .gamePrivacy');
+  if(focus)heading.focus({preventScroll:true});
+  modal.scrollTop+=heading.getBoundingClientRect().top-modal.getBoundingClientRect().top-modal.querySelector('.legalHead').offsetHeight-14;
+}
+$('#serverPrivacy').onclick=()=>{
+  const modal=$('#datenschutz');
+  modal.showModal();
+  scrollToServerPrivacy(modal,true);
+};
+for(const trigger of document.querySelectorAll('.legalLinks button')){
+  const modal=document.getElementById(trigger.getAttribute('aria-controls'));
+  trigger.onclick=()=>{modal.showModal();modal.scrollTop=0};
+}
 const e=SERVER.event,p=SERVER.patch;
 const calendar=new Intl.DateTimeFormat('sv-SE',{timeZone:e.timeZone,year:'numeric',month:'2-digit',day:'2-digit'});
 const displayDate=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
@@ -300,16 +435,8 @@ function renderVideos(){
       player.src=video.file+'#t=0.1';
       box.append(player);
     }else if(id){
-      const link='<a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Watch on YouTube ↗</a>';
-      if(location.protocol==='file:')box.innerHTML=link;
-      else{
-        const frame=document.createElement('iframe');
-        frame.title=video.title;frame.allowFullscreen=true;frame.loading='lazy';
-        frame.referrerPolicy='strict-origin-when-cross-origin';
-        frame.src='https://www.youtube-nocookie.com/embed/'+id;
-        box.append(frame);
-        card.insertAdjacentHTML('beforeend',link);
-      }
+      const link='<a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>';
+      box.innerHTML=link;
     }else box.innerHTML='<div><svg viewBox="0 0 48 48" fill="currentColor"><rect x="2" y="9" width="44" height="30" rx="8"/><path fill="#171212" d="M20 17v14l12-7z"/></svg>Video coming soon</div>';
     card.prepend(title,box);$('#videoList').append(card)
   }
