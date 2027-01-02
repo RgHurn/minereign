@@ -32,21 +32,30 @@ const SERVER = {
     details: "Join the server each day during the event to collect your daily login reward."
   },
   patch: {
-    title: "Goditems Return & 12 New Bosses",
-    date: "December 22, 2026",
+    title: "Item Shop & Annullarity Coop Challenge",
+    date: "January 2, 2027",
     changes: [
-      "Goditems are back!",
-      "Test your skills against 12 new bosses."
+      "The Item Shop is now open!",
+      "Team up for the new Annullarity Coop Challenge."
     ]
   },
-  previousPatch: {
-    title: "Daily Login Rewards & Game Modes",
-    date: "December 22, 2026",
-    changes: [
-      "New Year Daily Login Rewards run from December 24 through December 31.",
-      "Challenge, Coop Chalenges and Dungeons are available."
-    ]
-  },
+  previousPatches: [
+    {
+      title: "Goditems Return",
+      date: "December 22, 2026",
+      changes: [
+        "Goditems are back!"
+      ]
+    },
+    {
+      title: "Daily Login Rewards & Game Modes",
+      date: "December 22, 2026",
+      changes: [
+        "New Year Daily Login Rewards run from December 24 through December 31.",
+        "Solo Challenges, Coop Chalenges and Dungeons are available."
+      ]
+    }
+  ],
   // Name, availability, icon. Use "t" for available or "f" for unavailable.
   addons: [
     ["Emerald Tools", "t", "pick"],
@@ -55,6 +64,7 @@ const SERVER = {
     ["Custom items", "t", "chest"],
     ["Trade", "t", "trade"],
     ["Market", "t", "coin"],
+    ["Item Shop", "t", "shop"],
     ["No Creeper Grief", "f", "shield"],
     ["Craftable OP Apple", "t", "apple"],
     ["Magic", "t", "magic"],
@@ -63,7 +73,7 @@ const SERVER = {
   ],
   modes: [
     ["Danger Zone", "f", "skull"],
-    ["Challenge", "t", "sword"],
+    ["Solo Challenges", "t", "sword"],
     ["Coop Chalenges", "t", "moon"],
     ["Tournament", "f", "cup"],
     ["Dungeons", "t", "gate"]
@@ -138,7 +148,7 @@ nav{gap:clamp(14px,2.1vw,36px)}
 <path fill="#ffb229" d="M13 9h6v20h-6zM4 19h24v4H4z"/><path fill="#ffec89" d="M13 9h4v5h-4zM13 16h3v11h-3zM4 19h22v2H4z"/></svg>
 <div><div class="tag" id="live"></div><h2 id="eventName"></h2><p id="summary"></p></div><div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg><span id="dates"></span></div><button class="link" id="details">Event details <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10h15m-7-7 7 7-7 7"/></svg></button></section></main>
 <main class="wrap" id="updates" hidden><div class="label" id="patchDate"></div><h2>Latest changes</h2><article><h3 id="patchTitle"></h3><ul id="latestList"></ul></article>
-<details class="past"><summary>Previous update</summary><article><h3 id="pastTitle"></h3><ul id="pastList"></ul></article></details>
+<details class="past"><summary>Previous updates</summary></details>
 <section id="features"><div class="label">Feature status</div><h2>Add-ons</h2><div class="grid" id="addons"></div><h2>Game modes</h2><div class="grid" id="modes"></div></section></main>
 <main class="wrap guide" id="videos" hidden><div class="label">Guides &amp; trailers</div><h2>Videos</h2><div id="videoList"></div></main>
 <main class="wrap guide" id="recommended" hidden><div class="label">Server rules</div><h2>Recommended Add-ons</h2>
@@ -171,7 +181,7 @@ function updateEvent(){
   const status=eventStatus(new Date());
   if($("#live").dataset.status===status)return;
   $("#live").dataset.status=status;
-  put('#live','Current Event • '+status);
+  put('#live',(status==='Ended'?'Previous Event':'Current Event')+' • '+status);
   $('#live').style.color={'Coming Soon':'#ffb04a','Live Now':'#59e595','Ended':'#bcb8b5'}[status];
   put('#summary',status==='Ended'?'This event has ended.':e.summary);
 }
@@ -179,14 +189,23 @@ put('#dates',range);
 updateEvent();
 setInterval(updateEvent,1000);
 document.addEventListener('visibilitychange',updateEvent);
-put('#intro',SERVER.description);put('#eventName',e.name);put('#summary',e.summary);put('#version','Minecraft '+SERVER.version);put('#patchDate','Patch notes • '+p.date);put('#patchTitle',p.title);
-put('#pastTitle',SERVER.previousPatch.title+' • '+SERVER.previousPatch.date);
-for(const [list,patch] of [['#latestList',p],['#pastList',SERVER.previousPatch]]){
+put('#intro',SERVER.description);put('#eventName',e.name);put('#version','Minecraft '+SERVER.version);put('#patchDate','Patch notes • '+p.date);put('#patchTitle',p.title);
+function renderChanges(list,patch){
   for(const change of patch.changes){
     const li=document.createElement('li');
     li.textContent=change;
-    $(list).append(li);
+    list.append(li);
   }
+}
+renderChanges($('#latestList'),p);
+for(const patch of SERVER.previousPatches){
+  const article=document.createElement('article');
+  const heading=document.createElement('h3');
+  heading.textContent=patch.title+' • '+patch.date;
+  const list=document.createElement('ul');
+  renderChanges(list,patch);
+  article.append(heading,list);
+  $('.past').append(article);
 }
 function show(title,description){put('dialog h3',title);put('dialog p',description);$('dialog').showModal()}
 const panel=$('#serverInfo');
@@ -229,6 +248,7 @@ if(SERVER.discord.startsWith("https://")){a.href=SERVER.discord;a.target="_blank
 else{a.href="#discord";a.onclick=ev=>{ev.preventDefault();show("Join Discord","The server invite is coming soon.")}}
 }
 const icons={
+shop:"M3 9l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM5 12v9h14v-9M10 21v-6h4v6",
 pick:"M3 21L17 7M7 3q12 0 14 14L7 3z",
 crown:"M4 17L2 6l6 5 4-8 4 8 6-5-2 11zM5 21h14",
 trade:"M3 7h17l-4-4M21 17H4l4 4",
